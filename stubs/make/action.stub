@@ -1,0 +1,45 @@
+{{#var entity = generators.createEntity(name)}}
+{{#var actionName = generators.modelName(entity.name)}}
+{{#var actionFileName = generators.modelFileName(entity.name)}}
+{{{
+  exports({
+    to: app.makePath('app/actions', entity.path, actionFileName)
+  })
+}}}
+/**
+ * {{ actionName }}
+ *
+ * Single-purpose action: {{ actionName }}
+ * Actions are for reusable, single-operation classes
+ */
+
+import { inject } from '@adonisjs/fold'
+import { Logger } from '@adonisjs/core/logger'
+
+export interface {{ actionName }}Input {
+  // Define input parameters here
+  example: string
+}
+
+export interface {{ actionName }}Output {
+  // Define return type here
+  success: boolean
+}
+
+@inject()
+export default class {{ actionName }} {
+  constructor(protected logger: Logger) {}
+
+  /**
+   * Execute the action
+   */
+  async execute(input: {{ actionName }}Input): Promise<{{ actionName }}Output> {
+    this.logger.info('Executing {{ actionName }}')
+
+    // Your action logic here
+
+    return {
+      success: true,
+    }
+  }
+}

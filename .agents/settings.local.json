@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": ["Bash(npm uninstall:*)", "Bash(npm update:*)"],
+    "deny": [],
+    "ask": []
+  }
+}
